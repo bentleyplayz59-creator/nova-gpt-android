@@ -1,48 +1,6 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101018">
-  <meta name="description" content="Nova GPT browser companion">
-  <title>Nova GPT</title>
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <div class="shell">
-    <aside class="sidebar">
-      <a class="brand" href="./"><span class="brand-mark">N</span><span>NOVA GPT<small>Independent AI workspace</small></span></a>
-      <button id="newChat" class="new-chat">＋ New chat</button>
-      <div class="side-label">WORKSPACE</div>
-      <div class="side-item active">◉ <span>Chat</span></div>
-      <div class="side-item">⌘ <span>Tools & MCP</span><em>Coming soon</em></div>
-      <div class="side-item">⚙ <span>Settings</span></div>
-      <div class="side-bottom"><span class="status-dot"></span> Browser companion online<br><small>AI engine not connected</small></div>
-    </aside>
-    <main class="main">
-      <header><div class="mobile-brand">NOVA GPT</div><div class="mode">WEB COMPANION <span>PREVIEW</span></div></header>
-      <section class="conversation" id="conversation">
-        <div class="welcome" id="welcome">
-          <div class="orb">N</div>
-          <p class="eyebrow">YOUR INDEPENDENT AI WORKSPACE</p>
-          <h1>Hey there.</h1>
-          <p class="sub">Nova's browser companion is ready for its next step.</p>
-          <div class="notice"><strong>AI engine not connected yet</strong><br>This public Pages preview can save your draft conversation in this browser, but it cannot generate AI answers until a secure model service is connected.</div>
-          <div class="suggestions">
-            <button class="suggestion" data-prompt="Help me plan my day">✦ <span>Help me plan my day</span></button>
-            <button class="suggestion" data-prompt="Explain how Nova GPT will work">⌘ <span>Explain how Nova GPT will work</span></button>
-          </div>
-        </div>
-        <div id="messages" class="messages" aria-live="polite"></div>
-      </section>
-      <form id="composer" class="composer">
-        <textarea id="prompt" rows="1" placeholder="Message Nova..." aria-label="Message Nova"></textarea>
-        <button type="submit" aria-label="Send message">↑</button>
-        <div class="composer-foot">Nova GPT Web · Preview build · Your messages stay in this browser</div>
-      </form>
-      <footer>Nova GPT is an independent project. No AI provider is connected to this preview.</footer>
-    </main>
-  </div>
-  <script src="./app.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101018"><meta name="description" content="NovaGPT — private local-first AI assistant"><title>NovaGPT — Local AI</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"></head>
+<body><div class="shell"><aside class="sidebar"><a class="brand" href="./"><span class="brand-mark">N</span><span>NOVA GPT<small>Private local AI</small></span></a><button id="newChat" class="new-chat">＋ New chat</button><div class="side-label">WORKSPACE</div><div class="side-item active">◈ <span>Chat</span></div><div class="side-item">⌘ <span>Tools & MCP</span><em>Next</em></div><div class="side-bottom"><span class="status-dot"></span><span id="engineStatus" data-kind="neutral">Checking local AI support…</span><small>Chats stay on this device.</small></div></aside>
+<main class="main"><header><div class="mobile-brand">NOVA GPT</div><div class="mode">ON-DEVICE INFERENCE <span>LOCAL</span></div><button id="clearHistory" class="text-button">Clear chat history</button></header>
+<section class="conversation"><div class="welcome" id="welcome"><div class="orb">N</div><p class="eyebrow">YOUR PRIVATE AI WORKSPACE</p><h1>Intelligence that stays yours.</h1><p class="sub">Download a compact language model once over Wi-Fi. After setup, Nova can chat offline — without an account or AI API key.</p><div class="install-panel"><strong>Install Nova's local AI</strong><p>Qwen 2.5 · 0.5B parameters · quantized</p><button id="installModel" class="install-button">Download & install local AI</button><progress id="downloadProgress" max="100" value="0" hidden></progress><small id="progressText">The first download is several hundred megabytes. Use Wi-Fi and keep this page open.</small></div><div class="suggestions"><button class="suggestion" data-prompt="Help me plan my day.">Help me plan my day</button><button class="suggestion" data-prompt="Explain how local AI works, in simple terms.">Explain local AI</button></div></div><div id="messages" class="messages" aria-live="polite"></div></section>
+<form id="composer" class="composer"><textarea id="prompt" rows="1" placeholder="Message Nova…" aria-label="Message Nova"></textarea><button id="sendButton" type="submit" aria-label="Send message" disabled>↑</button><div class="composer-foot">On-device AI · Offline after model download</div></form><footer>NovaGPT processes prompts locally using the model downloaded to this device.</footer></main></div><script type="module" src="./app.js"></script></body></html>
