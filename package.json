@@ -1,12 +1,14 @@
 {
   "name": "nova-gpt-android",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "build": "esbuild docs/app.js --bundle --format=esm --target=es2022 --outfile=dist/app.js && cp docs/index.html docs/styles.css docs/manifest.webmanifest docs/service-worker.js docs/icon.svg dist/"
   },
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89"
+  },
   "devDependencies": {
-    "@mlc-ai/web-llm": "^0.2.80",
-    "esbuild": "^0.24.2"
+    "esbuild": "0.24.2"
   }
 }
