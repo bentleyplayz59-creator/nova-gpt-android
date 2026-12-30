@@ -1,4 +1,4 @@
-const CACHE="nova-shell-v2",SHELL=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
+const CACHE="nova-shell-v3",SHELL=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith("nova-shell-")&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==self.location.origin)return;e.respondWith((async()=>{const hit=await caches.match(r);if(hit)return hit;try{const response=await fetch(r);if(response.ok&&["script","style","document"].includes(r.destination))caches.open(CACHE).then(c=>c.put(r,response.clone()));return response;}catch{return caches.match("./index.html");}})());});
