@@ -3,7 +3,7 @@
   "version": "0.4.0",
   "private": true,
   "scripts": {
-    "build": "esbuild docs/app.js --bundle --format=esm --target=es2022 --outfile=dist/app.js && cp docs/index.html docs/styles.css docs/manifest.webmanifest docs/service-worker.js docs/icon.svg dist/ && mkdir -p dist/wllama && cp -R node_modules/@wllama/wllama/esm dist/wllama/esm"
+    "build": "esbuild docs/app.js --bundle --format=esm --target=es2022 --external:./wllama/esm/index.js --outfile=dist/app.js && cp docs/index.html docs/styles.css docs/manifest.webmanifest docs/service-worker.js docs/icon.svg dist/ && mkdir -p dist/wllama && cp -R node_modules/@wllama/wllama/esm dist/wllama/esm"
   },
   "dependencies": {
     "@mlc-ai/web-llm": "0.2.89",
